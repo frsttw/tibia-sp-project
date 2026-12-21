@@ -9,7 +9,7 @@ local settings = {
     expeditions = {},
     hunts = {},
     explorers = {},
-    marketMerchant = "",
+    marketMerchant = "@automatic",
     marketPrices = {},
     minimumMarketPrice = 15,
 }

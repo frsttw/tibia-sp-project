@@ -409,7 +409,7 @@ end
 
 local startup = GlobalEvent("FrsttSpResidents")
 function startup.onStartup()
-    if not settings.enabled or not settings.isLocal() then return true end
+    if not settings.enabled or residentTarget == 0 or not settings.isLocal() then return true end
     ranking.load()
     addEvent(function()
         populate()

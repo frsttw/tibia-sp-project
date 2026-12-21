@@ -36,16 +36,18 @@ O calendário usa a data local do servidor. O comando `!daily` exibe a recompens
 
 Os residentes aparecem nas cidades do seu mapa. Quando há um caminho a pé até uma área de caça próxima no mesmo andar, alguns compram suprimentos, partem em expedição e voltam com o saque. Eles coletam somente de criaturas que caçaram sem participação de jogadores. O comando `!residentes` mostra níveis, experiência e vitórias dos figurantes. A progressão e o estoque ficam no banco desse mundo.
 
-Para abastecer o Market, crie um personagem comum separado para servir de comerciante. Com o servidor fechado, crie `data/frstt_sp_residents.lua` na pasta do Canary e substitua `Market Steward` pelo nome exato do personagem. Reinicie o servidor.
+Ao iniciar o mundo, o servidor cria o comerciante **FRSTT Market** com login bloqueado. Se o nome estiver em uso, ele escolhe outro nome de serviço. As ofertas dos residentes aparecem no Market nativo, e você pode comprá-las com o seu próprio personagem.
+
+Para personalizar o comportamento, crie `data/frstt_sp_residents.lua` na pasta do Canary e reinicie o servidor. Use `marketMerchant = ""` para desativar as ofertas dos residentes. Uma instalação que já usa um comerciante dedicado pode manter o nome exato desse personagem em `marketMerchant`.
 
 ```lua
 return {
-    marketMerchant = "Market Steward",
+    marketMerchant = "@automatic",
     maxResidents = 120,
 }
 ```
 
-Os figurantes guardam o saque no depósito e anunciam parte dos itens negociáveis no Market nativo. Use `marketPrices` com pares de ID e preço para definir valores ou habilitar outros itens negociáveis da sua base. Os itens empilháveis que o Canary aceita no estoque podem receber um preço padrão. Reserve o personagem comerciante para as ofertas dos residentes.
+Os figurantes guardam o saque no depósito e anunciam parte dos itens negociáveis no Market. Use `marketPrices` com pares de ID e preço para definir valores ou habilitar outros itens negociáveis da sua base. Os itens empilháveis que o Canary aceita no estoque podem receber um preço padrão.
 
 O mesmo arquivo pode definir `residentsPerDistrict`, `huntRadius`, `discoverHunts` e `duels`. Os duelos começam desligados e respeitam o tipo de mundo e as áreas protegidas. Use `enabled = false` para pausar a simulação. Para mundos personalizados, `landmarks` aceita pontos por ID da cidade. Cada expedição de `expeditions` informa o ID `town`, o nível `tier` de 1 a 4 e listas `outbound`, `inbound` e `depot` com pontos `{x, y, z}` do seu mapa. O primeiro ponto de `outbound` funciona como parada de suprimentos. Rotas que atravessam andares precisam incluir os pontos de entrada e saída de cada escada.
 

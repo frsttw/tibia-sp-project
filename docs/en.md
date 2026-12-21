@@ -36,16 +36,18 @@ The calendar follows your server’s local date. Type `!daily` to view the rewar
 
 Residents spawn in the towns on your map. Where there is a walkable path to a nearby hunting area on the same floor, some residents buy supplies, head out hunting, and bring loot back. They only collect from kills without player participation. Use `!residents` to view simulated characters’ levels, experience, and wins. Their progress and supplies stay in the world’s database.
 
-To stock the Market, create a separate regular character to act as the merchant. Shut down the server and create `data/frstt_sp_residents.lua` in the Canary folder. Replace `Market Steward` with the character’s exact name and restart the server.
+When the world starts, the server creates **FRSTT Market**, a service character with login blocked. If that name is taken, it chooses another service name. The residents’ offers appear on the native Market and you can buy them with your own character.
+
+To customize the behavior, create `data/frstt_sp_residents.lua` in the Canary folder and restart the server. Set `marketMerchant = ""` to turn off resident offers. An installation that already has a dedicated merchant can keep that character’s exact name in `marketMerchant`.
 
 ```lua
 return {
-    marketMerchant = "Market Steward",
+    marketMerchant = "@automatic",
     maxResidents = 120,
 }
 ```
 
-Residents store their loot and list some of the tradeable items on the native Market. Use `marketPrices` with item IDs and prices to set values or enable other tradeable items from your base. Stackable items that Canary supports for stowing may receive a default price. Reserve the merchant character for resident offers.
+Residents store their loot and list some of the tradeable items on the Market. Use `marketPrices` with item IDs and prices to set values or enable other tradeable items from your base. Stackable items that Canary supports for stowing may receive a default price.
 
 The same file supports `residentsPerDistrict`, `huntRadius`, `discoverHunts`, and `duels`. Duels are initially off and respect world type and protected areas. Set `enabled = false` to pause the simulation. For custom worlds, `landmarks` accepts points by town ID. Each entry in `expeditions` takes a `town` ID, a `tier` from 1 to 4, and lists called `outbound`, `inbound`, and `depot` with `{x, y, z}` points from your map. The first outbound point serves as the supply stop. Routes that change floors need the entry and landing points of each stair.
 
