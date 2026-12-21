@@ -1,0 +1,8 @@
+Module
+  name: game_character_profiles
+  description: Character settings
+  sandboxed: true
+  dependencies: [ client_options, game_containers, game_interface, game_actionbar, game_analyser, game_frstt_session ]
+  scripts: [ hunt_theme, hunt_hud, hunt_layout, nearby_loot, interaction, bag_tools, combat_rotation, profiles ]
+  @onLoad: init()
+  @onUnload: terminate()

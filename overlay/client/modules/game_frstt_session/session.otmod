@@ -1,0 +1,7 @@
+Module
+  name: game_frstt_session
+  description: Local FRSTT Edition session
+  sandboxed: true
+  scripts: [ session ]
+  @onLoad: init()
+  @onUnload: terminate()

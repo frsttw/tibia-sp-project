@@ -1,0 +1,8 @@
+Module
+  name: game_local_houses
+  description: Local house listings
+  sandboxed: true
+  dependencies: [ game_interface, client_topmenu, game_mainpanel, game_frstt_session ]
+  scripts: [ houses ]
+  @onLoad: init()
+  @onUnload: terminate()

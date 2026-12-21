@@ -1,0 +1,57 @@
+NearbyLootWindow < MainWindow
+  id: nearbyLootWindow
+  size: 430 330
+  anchors.centerIn: parent
+  image-color: #00000000
+  background-color: #131b22
+  border-width: 1
+  border-color: #527268
+  color: #d3efe5
+
+  Label
+    id: summary
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 20
+    color: #b8d0cb
+
+  ScrollablePanel
+    id: items
+    anchors.top: summary.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin: 5 17 7 0
+    padding: 6
+    background-color: #0d141a
+    vertical-scrollbar: scroll
+    layout:
+      type: grid
+      cell-size: 37 37
+      cell-spacing: 4
+      flow: true
+
+  VerticalScrollBar
+    id: scroll
+    anchors.top: items.top
+    anchors.bottom: items.bottom
+    anchors.right: parent.right
+    width: 13
+    step: 41
+    pixels-scroll: true
+
+  Label
+    id: hint
+    anchors.left: parent.left
+    anchors.right: close.left
+    anchors.verticalCenter: close.verticalCenter
+    margin-right: 6
+    height: 20
+    color: #b8c6cf
+
+  Button
+    id: close
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 72 22

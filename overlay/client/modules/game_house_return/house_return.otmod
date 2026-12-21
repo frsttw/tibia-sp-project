@@ -1,0 +1,8 @@
+Module
+  name: game_house_return
+  description: Return to the owned house
+  sandboxed: true
+  dependencies: [ game_interface, client_topmenu, game_mainpanel, game_frstt_session, game_local_houses ]
+  scripts: [ house_return ]
+  @onLoad: init()
+  @onUnload: terminate()

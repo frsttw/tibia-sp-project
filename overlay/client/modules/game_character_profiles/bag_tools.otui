@@ -1,0 +1,285 @@
+BagToolButton < Button
+  height: 25
+  image-color: #00000000
+  background-color: #202730
+  border-width: 1
+  border-color: #3a4653
+  color: #e0e7ed
+  $hover:
+    background-color: #303e4b
+  $pressed:
+    background-color: #405364
+  $disabled:
+    color: #86919b
+
+BagToolsBar < Panel
+  height: 30
+  &panelHeight: 30
+  background-color: #11161b
+
+  BagToolButton
+    id: organize
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    width: 59
+
+  BagToolButton
+    id: filter
+    anchors.left: organize.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    width: 39
+
+  BagToolButton
+    id: purchases
+    anchors.left: filter.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    margin-right: 4
+
+BagFilterRule < CheckBox
+  height: 22
+  color: #e0e7ed
+
+BagFilterItem < Panel
+  height: 32
+  background-color: #171e25
+  $hover:
+    background-color: #212d36
+
+  UIItem
+    id: icon
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 5
+    size: 25 25
+    virtual: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.left: icon.right
+    anchors.right: details.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    margin-right: 6
+    text-wrap: false
+    phantom: true
+    color: #e1e8ee
+
+  Label
+    id: details
+    width: 104
+    anchors.right: change.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    text-align: right
+    color: #a9bac8
+
+  BagToolButton
+    id: change
+    width: 69
+    height: 22
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 5
+
+BagRouteRow < Panel
+  height: 31
+  background-color: #171e25
+
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    color: #e1e8ee
+
+  ComboBox
+    id: bag
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 150
+    margin-right: 5
+    height: 24
+    menu-scroll: true
+    menu-height: 195
+
+BagFilterWindow < MainWindow
+  size: 740 452
+  anchors.centerIn: parent
+  image-color: #00000000
+  background-color: #10151b
+  border-width: 1
+  border-color: #486174
+  color: #deebf5
+  @onEscape: self:hide()
+
+  Label
+    id: rulesTitle
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 4
+    color: #9adac9
+
+  Panel
+    id: ruleList
+    anchors.top: rulesTitle.bottom
+    anchors.left: rulesTitle.left
+    margin-top: 9
+    width: 230
+    height: 120
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Label
+    id: minimumLabel
+    anchors.top: ruleList.bottom
+    anchors.left: ruleList.left
+    margin-top: 9
+    color: #b5c4d1
+
+  TextEdit
+    id: minimum
+    anchors.top: minimumLabel.bottom
+    anchors.left: minimumLabel.left
+    margin-top: 4
+    width: 112
+    height: 24
+
+  Label
+    id: routingTitle
+    anchors.top: minimum.bottom
+    anchors.left: minimum.left
+    margin-top: 24
+    color: #9adac9
+
+  BagFilterRule
+    id: automatic
+    anchors.top: routingTitle.bottom
+    anchors.left: routingTitle.left
+    anchors.right: ruleList.right
+    margin-top: 9
+
+  BagFilterRule
+    id: autoLoot
+    anchors.top: automatic.bottom
+    anchors.left: automatic.left
+    anchors.right: automatic.right
+    margin-top: 3
+
+  BagToolButton
+    id: reset
+    anchors.left: ruleList.left
+    anchors.top: autoLoot.bottom
+    margin-top: 20
+    width: 180
+
+  TextEdit
+    id: search
+    anchors.top: rulesTitle.top
+    anchors.left: ruleList.right
+    anchors.right: parent.right
+    margin-left: 15
+    margin-right: 4
+    height: 25
+
+  BagToolButton
+    id: accepted
+    anchors.top: search.bottom
+    anchors.left: search.left
+    margin-top: 7
+    width: 103
+
+  BagToolButton
+    id: all
+    anchors.top: accepted.top
+    anchors.left: accepted.right
+    margin-left: 5
+    width: 103
+
+  BagToolButton
+    id: overrides
+    anchors.top: accepted.top
+    anchors.left: all.right
+    margin-left: 5
+    width: 103
+
+  BagToolButton
+    id: destinations
+    anchors.top: accepted.top
+    anchors.left: overrides.right
+    margin-left: 5
+    width: 103
+
+  Panel
+    id: results
+    anchors.top: accepted.bottom
+    anchors.left: search.left
+    anchors.right: search.right
+    margin-top: 7
+    height: 238
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Panel
+    id: routeList
+    anchors.top: results.top
+    anchors.left: results.left
+    anchors.right: results.right
+    height: 262
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  BagToolButton
+    id: previous
+    anchors.top: results.bottom
+    anchors.left: results.left
+    margin-top: 7
+    width: 28
+    text: <
+
+  BagToolButton
+    id: next
+    anchors.top: previous.top
+    anchors.right: results.right
+    width: 28
+    text: >
+
+  Label
+    id: page
+    width: 320
+    height: 22
+    anchors.horizontalCenter: results.horizontalCenter
+    anchors.verticalCenter: previous.verticalCenter
+    text-align: center
+    color: #b5c4d1
+
+  Label
+    id: summary
+    anchors.left: rulesTitle.left
+    anchors.right: apply.left
+    anchors.verticalCenter: apply.verticalCenter
+    margin-right: 8
+    color: #9adac9
+
+  BagToolButton
+    id: apply
+    anchors.bottom: parent.bottom
+    anchors.right: close.left
+    margin-right: 6
+    width: 133
+
+  BagToolButton
+    id: close
+    anchors.bottom: parent.bottom
+    anchors.right: search.right
+    width: 65
