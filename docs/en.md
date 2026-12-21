@@ -32,6 +32,25 @@ The housing directory reads properties from your installed world. Standard Canar
 
 The calendar follows your server’s local date. Type `!daily` to view the reward. Claiming depends on free space and on the items available in your base catalog.
 
+## Simulated characters
+
+Residents spawn in the towns on your map. Where there is a walkable path to a nearby hunting area on the same floor, some residents buy supplies, head out hunting, and bring loot back. They only collect from kills without player participation. Use `!residents` to view simulated characters’ levels, experience, and wins. Their progress and supplies stay in the world’s database.
+
+To stock the Market, create a separate regular character to act as the merchant. Shut down the server and create `data/frstt_sp_residents.lua` in the Canary folder. Replace `Market Steward` with the character’s exact name and restart the server.
+
+```lua
+return {
+    marketMerchant = "Market Steward",
+    maxResidents = 120,
+}
+```
+
+Residents store their loot and list some of the tradeable items on the native Market. Use `marketPrices` with item IDs and prices to set values or enable other tradeable items from your base. Stackable items that Canary supports for stowing may receive a default price. Reserve the merchant character for resident offers.
+
+The same file supports `residentsPerDistrict`, `huntRadius`, `discoverHunts`, and `duels`. Duels are initially off and respect world type and protected areas. Set `enabled = false` to pause the simulation. For custom worlds, `landmarks` accepts points by town ID. Each entry in `expeditions` takes a `town` ID, a `tier` from 1 to 4, and lists called `outbound`, `inbound`, and `depot` with `{x, y, z}` points from your map. The first outbound point serves as the supply stop. Routes that change floors need the entry and landing points of each stair.
+
+Use `hunts` and `explorers` to mark additional hunting and exploration areas. Each entry uses `{x, y, z, tier}`, with tiers from 1 to 4. Your local settings file stays in place across updates.
+
 ## Recovery and removal
 
 The installer saves originals in `.frstt-edition` inside the client folder. To restore them, shut down the world, open the same installer, choose the same folders, and select **Remove edition**. Your base retains its database, characters, and configuration.

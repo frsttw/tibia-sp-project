@@ -8,7 +8,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Tibia SP Project - FRSTT Edition")]
 [assembly: AssemblyProduct("Tibia SP Project - FRSTT Edition")]
 [assembly: AssemblyCompany("frsttw")]
-[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 
 internal sealed class Setup : Form
 {

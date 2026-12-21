@@ -20,6 +20,7 @@ A FRSTT Edition reúne melhorias do projeto pessoal de **frsttw** para quem já 
 | Interação próxima | Pressione `E` para interagir com elementos próximos. `M` alterna o minimapa. Os atalhos ficam na categoria **FRSTT Edition**. |
 | Casas locais | Pesquise por cidade, nome ou ocupação. Use **Voltar para casa** para viajar à entrada de uma casa sua, fora de combate. |
 | Calendário | Digite `!daily` para consultar a recompensa do dia. |
+| Personagens simulados | Residentes patrulham cidades e saem em expedições com suprimentos, caça e saque. Abra o ranking com `!residentes`. Configure um comerciante local para listar itens no Market. |
 
 ### Instalação
 
@@ -44,6 +45,7 @@ FRSTT Edition brings quality-of-life improvements from **frsttw**’s personal p
 | Nearby interaction | Press `E` to interact nearby and `M` to toggle the minimap. Find your shortcuts under **FRSTT Edition**. |
 | Local housing | Browse by town, name, or occupancy. Use **Return home** outside combat to travel to the entrance of a house you own. |
 | Calendar | Type `!daily` to view the daily reward. |
+| Simulated characters | Residents patrol towns and head out on expeditions to hunt and gather loot. Open their ranking with `!residents`. Configure a local merchant to list expedition loot on the Market. |
 
 ### Installation
 

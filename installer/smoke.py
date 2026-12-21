@@ -38,6 +38,9 @@ def verify(upstream, setup):
         config.write_text('ip = "0.0.0.0"\nbindOnlyGlobalAddress = true\n')
         save = server / "save-test.txt"
         save.write_text("untouched")
+        resident_settings = server / "data/frstt_sp_residents.lua"
+        resident_settings.write_text('return {marketMerchant = "Fixture Merchant"}\n')
+        original_settings = resident_settings.read_bytes()
         run("check", 1)
         config.write_text('ip = "127.0.0.1"\nbindOnlyGlobalAddress = true\n')
         path = next(iter(originals))
@@ -50,6 +53,9 @@ def verify(upstream, setup):
         run("install")
         server_script = server / "data/scripts/creaturescripts/player/frstt_sp_session.lua"
         assert server_script.read_bytes() == (ROOT / "overlay/server" / server_script.relative_to(server)).read_bytes()
+        resident_script = server / "data/scripts/globalevents/frstt_sp_residents.lua"
+        assert resident_script.read_bytes() == (ROOT / "overlay/server" / resident_script.relative_to(server)).read_bytes()
+        assert resident_settings.read_bytes() == original_settings
 
         # A second run can recover a stopped installation that finished only part of the copy.
         server_script.unlink()
@@ -63,8 +69,10 @@ def verify(upstream, setup):
         run("remove")
         run("check")
         assert not server_script.exists()
+        assert not resident_script.exists()
         assert all(path.read_bytes() == original for path, original in originals.items())
         assert save.read_text() == "untouched"
+        assert resident_settings.read_bytes() == original_settings
         assert "\n" in config.read_text()
     print("Passed: compatibility checks, install, retry, conflict preservation and removal.")
 

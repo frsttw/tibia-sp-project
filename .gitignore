@@ -1,5 +1,7 @@
 /dist/
 /.build/
 /.frstt-build/
+/.frstt-edition*/
+/overlay/server/data/frstt_sp_residents.lua
 __pycache__/
 *.pyc

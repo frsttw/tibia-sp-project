@@ -26,7 +26,9 @@ def build():
         with zipfile.ZipFile(payload, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in files:
                 relative = path.relative_to(source).as_posix()
-                if path.suffix not in {".lua", ".otmod", ".otui", ".json"}:
+                if relative == "server/data/frstt_sp_residents.lua":
+                    raise ValueError("Keep local resident settings outside the installer source.")
+                if path.suffix not in {".lua", ".otmod", ".otui", ".json"} or not path.resolve().is_relative_to(source):
                     raise ValueError(f"Unexpected file in installer: {relative}")
                 data = path.read_bytes().replace(b"\r\n", b"\n")
                 manifest.append(f"{relative}\t{base.pop(relative, '-')}\t{hashlib.sha256(data).hexdigest()}")
