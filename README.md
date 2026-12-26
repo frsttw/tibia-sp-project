@@ -1,13 +1,46 @@
 <p align="center">
-  <img src="art/cover.png" alt="Tibia SP Project — FRSTT Edition. Uma trilha à luz de um eclipse sobre as montanhas.">
-  <br><sub>Arte da capa gerada com IA / AI-generated cover art</sub>
+  <img src="art/banner.svg" alt="Tibia SP Project — FRSTT Edition">
 </p>
 
-# Tibia SP Project — FRSTT Edition
+<h1 align="center">Tibia SP Project — FRSTT Edition</h1>
 
-**Um mundo local para jogar no seu ritmo.** Projeto de [frsttw](https://github.com/frsttw).
+<p align="center">
+  <strong>Um mundo local para jogar no seu ritmo.</strong><br>
+  <sub>A local world to play at your own pace.</sub>
+</p>
 
-[Português (Brasil)](#português-brasil) · [English](#english) · [Versões / Releases](https://github.com/frsttw/tibia-sp-project/releases)
+<p align="center">
+  <a href="#português-brasil">Português (Brasil)</a> ·
+  <a href="#english">English</a> ·
+  <a href="#recursos--features">Recursos / Features</a> ·
+  <a href="https://github.com/frsttw/tibia-sp-project/releases">Versões / Releases</a>
+</p>
+
+<p align="center">
+  <sub>Windows x64 · Canary 3.6.1 · OTClient 4.2 · Preview</sub>
+</p>
+
+<p align="center">
+  <img src="art/frstt-showcase.png" alt="Arte da edição Frstt, com um viajante em uma cripta iluminada pela lua">
+</p>
+
+<p align="center">
+  <sub>Projeto de <a href="https://github.com/frsttw">frsttw</a> · Arte da edição Frstt</sub>
+</p>
+
+## Recursos / Features
+
+| Português | English |
+| --- | --- |
+| HUD e perfis por personagem | Character HUD and profiles |
+| Organização de bolsas e filtro de saque | Bag organization and loot filters |
+| Casas, retorno e calendário | Housing, return home, and calendar |
+| Residentes, expedições e Market | Residents, expeditions, and Market |
+
+<p align="center">
+  <img src="art/relic-showcase.png" alt="Arte de relíquias em um salão medieval iluminado por tochas">
+  <br><sub>Relíquias · Arte da edição pessoal / Relics · Artwork from the personal edition</sub>
+</p>
 
 ## Português (Brasil)
 
@@ -59,4 +92,10 @@ This add-on requires an existing setup. The world, commercial game files, and pe
 
 ---
 
-[Créditos e licenças / Credits and licenses](licenses/CREDITS.md) · [Canary](https://github.com/opentibiabr/canary/tree/v3.6.1) · [OTClient](https://github.com/opentibiabr/otclient/tree/4.2)
+<p align="center">
+  <strong>Tibia SP Project — FRSTT Edition</strong><br>
+  <a href="https://github.com/frsttw">frsttw</a> ·
+  <a href="licenses/CREDITS.md">Créditos e licenças / Credits and licenses</a><br>
+  <a href="https://github.com/opentibiabr/canary/tree/v3.6.1">Canary</a> ·
+  <a href="https://github.com/opentibiabr/otclient/tree/4.2">OTClient</a>
+</p>

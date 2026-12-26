@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Tibia SP Project">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#151114"/><stop offset=".55" stop-color="#30171c"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0c6"/><stop offset=".5" stop-color="#e6b86e"/><stop offset="1" stop-color="#a16b38"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#d4424e" stop-opacity=".6"/><stop offset="1" stop-color="#8d2032" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#bb8a8a" stroke-opacity=".10"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v360H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v360H0z"/>
+  <ellipse cx="970" cy="165" rx="245" ry="180" fill="url(#glow)"/>
+  <g fill="#1a151a" stroke="#58343e" stroke-width="2">
+    <path d="M690 360v-75h50v-42h28v-58l15-29 15 29v58h30v-86l23-45 23 45v86h28V121l26-58 26 58v124h28v-68l17-34 17 34v68h30v-37l17-35 17 35v53h34v99z"/>
+    <path d="M650 360l80-44 47 12 68-37 65 20 83-39 73 29 72-42 62 23v78z" fill="#100e13"/>
+  </g>
+  <g fill="#ed6870"><path d="M922 143h8v22h-8zM849 181h5v16h-5zM780 204h5v13h-5zM998 197h5v14h-5z"/><circle cx="1060" cy="91" r="2"/><circle cx="810" cy="76" r="2"/><circle cx="1108" cy="148" r="2"/></g>
+  <path d="M48 48h48m-48 0v48M1152 312h-48m48 0v-48" fill="none" stroke="#c99a61" stroke-width="2"/>
+  <text x="72" y="95" fill="#ed9ca0" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="5">FRSTT EDITION</text>
+  <text x="68" y="185" fill="url(#gold)" font-family="Georgia,serif" font-weight="bold" font-size="78">Tibia SP Project</text>
+  <path d="M72 211h480" stroke="#b58b55"/>
+  <text x="72" y="254" fill="#e2dced" font-family="Segoe UI,Arial,sans-serif" font-size="23">Local world for Windows</text>
+  <text x="72" y="294" fill="#aaa1b8" font-family="Segoe UI,Arial,sans-serif" font-size="16" letter-spacing="2">CANARY  /  OTCLIENT  /  WINDOWS</text>
+  <rect x="1" y="1" width="1198" height="358" rx="8" fill="none" stroke="#62353e"/>
+</svg>
