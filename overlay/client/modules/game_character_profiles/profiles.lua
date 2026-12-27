@@ -302,6 +302,8 @@ local function startProfile()
 end
 
 local function online()
+    startPersonalXp()
+    startTravel()
     pending = scheduleEvent(function()
         pending = nil
         if g_game.isOnline() then startProfile() end
@@ -309,6 +311,8 @@ local function online()
 end
 
 local function offline()
+    stopPersonalXp()
+    stopTravel()
     if defenceEvent then
         removeEvent(defenceEvent)
         defenceEvent = nil
@@ -334,6 +338,8 @@ local function offline()
 end
 
 function init()
+    initPersonalXp()
+    initTravel()
     loadCombatElements()
     enableChatResize()
     initNearbyLoot()
@@ -347,6 +353,8 @@ end
 
 function terminate()
     offline()
+    terminatePersonalXp()
+    terminateTravel()
     restoreHuntTheme()
     terminateNearbyLoot()
     terminateBagTools()

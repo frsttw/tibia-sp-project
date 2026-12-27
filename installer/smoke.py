@@ -41,6 +41,9 @@ def verify(upstream, setup):
         resident_settings = server / "data/frstt_sp_residents.lua"
         resident_settings.write_text('return {marketMerchant = "Fixture Merchant"}\n')
         original_settings = resident_settings.read_bytes()
+        travel_settings = server / "data/frstt_sp_travel.lua"
+        travel_settings.write_text('return {towns = {}, hunts = {}}\n')
+        original_travel = travel_settings.read_bytes()
         run("check", 1)
         config.write_text('ip = "127.0.0.1"\nbindOnlyGlobalAddress = true\n')
         path = next(iter(originals))
@@ -56,6 +59,7 @@ def verify(upstream, setup):
         resident_script = server / "data/scripts/globalevents/frstt_sp_residents.lua"
         assert resident_script.read_bytes() == (ROOT / "overlay/server" / resident_script.relative_to(server)).read_bytes()
         assert resident_settings.read_bytes() == original_settings
+        assert travel_settings.read_bytes() == original_travel
 
         # A second run can recover a stopped installation that finished only part of the copy.
         server_script.unlink()
@@ -72,6 +76,7 @@ def verify(upstream, setup):
         assert not resident_script.exists()
         assert all(path.read_bytes() == original for path, original in originals.items())
         assert save.read_text() == "untouched"
+        assert travel_settings.read_bytes() == original_travel
         assert resident_settings.read_bytes() == original_settings
         assert "\n" in config.read_text()
     print("Passed: compatibility checks, install, retry, conflict preservation and removal.")

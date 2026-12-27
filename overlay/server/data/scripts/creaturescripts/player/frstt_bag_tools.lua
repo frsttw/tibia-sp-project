@@ -154,9 +154,31 @@ local function organize(player, ids, manual)
     end
 end
 
+local function transferPurchase(player, message)
+    local cid, slot, id, dest = message:match("^purchase|(%d+)|(%d+)|(%d+)|(%d+)$")
+    if not cid then return false end
+    cid, slot, id, dest = tonumber(cid), tonumber(slot), tonumber(id), tonumber(dest)
+    if cid > 15 or slot > 255 or (dest ~= CONST_SLOT_BACKPACK and (dest < 64 or dest > 79)) then return false end
+    local source, inbox = player:getContainerById(cid), player:getStoreInbox()
+    if not source or not inbox or source ~= inbox then return false end
+    local item = source:getItem(player:getContainerIndex(cid) + slot)
+    if not item or item:getId() ~= id then return false end
+    local target
+    if dest == CONST_SLOT_BACKPACK then target = player:getSlotItem(CONST_SLOT_BACKPACK)
+    else target = player:getContainerById(dest - 64) end
+    if not target or not target:isContainer() or target == source then return false end
+    local bags = inventory(player, false)
+    for _, row in ipairs(bags) do
+        if row.bag == target then return item:moveTo(target, 0) end
+    end
+    return false
+end
+
 function bagsEvent.onExtendedOpcode(player, received, message)
     if Game.convertIpToString(player:getIp()) ~= "127.0.0.1" or received ~= opcode or #message > 1024 then return true end
-    if message == "catalog" then
+    if message:match("^purchase|") then
+        if not transferPurchase(player, message) then player:sendCancelMessage("Nao foi possivel mover a compra.") end
+    elseif message == "catalog" then
         sendCatalog(player)
     elseif message == "organize" then
         organize(player, nil, true)

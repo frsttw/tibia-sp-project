@@ -36,6 +36,7 @@
 | Organização de bolsas e filtro de saque | Bag organization and loot filters |
 | Casas, retorno e calendário | Housing, return home, and calendar |
 | Residentes, expedições e Market | Residents, expeditions, and Market |
+| Barra de XP e viagens por nível | XP bar and level-based travel |
 
 <p align="center">
   <img src="art/relic-showcase.png" alt="Arte de relíquias em um salão medieval iluminado por tochas">
@@ -54,6 +55,7 @@ A FRSTT Edition reúne melhorias do projeto pessoal de **frsttw** para quem já 
 | Casas locais | Pesquise por cidade, nome ou ocupação. Use **Voltar para casa** para viajar à entrada de uma casa sua, fora de combate. |
 | Calendário | Digite `!daily` para consultar a recompensa do dia. |
 | Personagens simulados | Residentes patrulham cidades e saem em expedições. Um comerciante criado pelo servidor anuncia parte do saque no Market. Abra o ranking com `!residentes`. |
+| Viagens | Abra **Viagens** no mapa para consultar destinos autorizados pelo servidor. O guia explica como configurar as rotas. |
 
 ### Instalação
 
@@ -79,6 +81,7 @@ FRSTT Edition brings quality-of-life improvements from **frsttw**’s personal p
 | Local housing | Browse by town, name, or occupancy. Use **Return home** outside combat to travel to the entrance of a house you own. |
 | Calendar | Type `!daily` to view the daily reward. |
 | Simulated characters | Residents patrol towns and head out on expeditions. An automatic merchant lists some of their loot on the Market. Open their ranking with `!residents`. |
+| Travel | Open **Travel** on the map to browse destinations authorized by the server. The guide explains route configuration. |
 
 ### Installation
 

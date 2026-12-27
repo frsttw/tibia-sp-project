@@ -26,6 +26,26 @@ Verify the executable in PowerShell and compare the result with the release’s 
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Tibia-SP-FRSTT-Edition-Setup.exe'
 ```
 
+## Experience, travel and purchases
+
+The bar above the character shows progress through the level and animates experience gains. In a world running the edition, open **Travel** on the map to search destinations. The Hunts list shows destinations whose minimum level your character has reached. Travel requires a protection zone and no combat lock.
+
+Respawning uses the last town recorded near a temple in a protection zone. Traveling to an allowed town also updates that record.
+
+The administrator can create `data/frstt_sp_travel.lua` in the Canary folder and restart the server. Without this file, direct destinations start empty. Choose only towns and points that your world allows players to access. The server checks destinations and levels.
+
+```lua
+return {
+    towns = {1, 2}, -- Town IDs in your world
+    hunts = {
+        -- Example format. Replace with coordinates from your map.
+        -- {name = "Hunting area", level = 20, position = {x = 1000, y = 1000, z = 7}},
+    },
+}
+```
+
+In **Inbox**, open the Store backpack and drag an item to your main backpack or an open bag you own. Transfers respect item restrictions and bag capacity.
+
 ## Houses and rewards
 
 The housing directory reads properties from your installed world. Standard Canary uses its native acquisition process. Instant purchase from the directory requires a base that provides `House:tryLocalPurchase`. Returning to a house you own respects combat locks.

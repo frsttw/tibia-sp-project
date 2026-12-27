@@ -1,0 +1,28 @@
+UIWidget
+  size: 50 6
+  margin-left: -25
+  margin-top: -25
+  phantom: true
+  focusable: false
+  background-color: #171218
+  border-width: 1
+  border-color: #64373d
+
+  UIWidget
+    id: fill
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin: 1
+    size: 1 4
+    phantom: true
+    background-color: #bd4552
+
+  UIWidget
+    id: spark
+    anchors.left: parent.left
+    anchors.top: parent.top
+    size: 2 4
+    margin-top: 1
+    phantom: true
+    visible: false
+    background-color: #ffe3b0

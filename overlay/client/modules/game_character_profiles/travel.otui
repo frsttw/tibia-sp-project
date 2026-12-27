@@ -1,0 +1,42 @@
+MainWindow
+  size: 375 335
+  @onEscape: self:hide()
+
+  TextEdit
+    id: search
+    placeholder: Search / Buscar
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 25
+
+  Panel
+    id: rows
+    anchors.top: search.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 216
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Button
+    id: previous
+    text: <
+    width: 40
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+
+  Button
+    id: next
+    text: >
+    width: 40
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+
+  Label
+    id: counter
+    text-auto-resize: true
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: previous.verticalCenter

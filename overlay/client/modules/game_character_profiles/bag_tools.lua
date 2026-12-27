@@ -396,13 +396,37 @@ function stopBagTools()
     if editor then editor:hide() end
 end
 
+local nativeDrop
+local function purchaseDrop(slot, widget, mousePos, forced)
+    local item = widget and widget.currentDragThing
+    local pos = item and item:isItem() and item:getPosition()
+    local dest = slot.position or (slot:getParent() and slot:getParent().slotPosition)
+    local player = g_game.getLocalPlayer()
+    if pos and pos.x == 65535 and pos.y >= 64 and pos.y < 80 and dest and dest.x == 65535
+        and (dest.y == InventorySlotBack or (dest.y >= 64 and dest.y < 80))
+        and not slot:isVirtual() and (forced or slot:canAcceptDrop(widget, mousePos)) and player then
+        local source = g_game.getContainer(pos.y - 64)
+        local bag = source and source:getContainerItem()
+        local inbox = player:getInventoryItem(InventorySlotPurse)
+        if bag and inbox and bag:getId() == inbox:getId() then
+            slot:setBorderWidth(0)
+            send(string.format('purchase|%d|%d|%d|%d', pos.y - 64, pos.z, item:getId(), dest.y))
+            return true
+        end
+    end
+    return nativeDrop(slot, widget, mousePos, forced)
+end
+
 function initBagTools()
+    nativeDrop = UIItem.onDrop
+    UIItem.onDrop = purchaseDrop
     g_ui.importStyle('bag_tools')
     ProtocolGame.registerExtendedOpcode(bagOpcode, receiveOrganization)
     connect(g_game, {onLootStats = onLootStats})
 end
 
 function terminateBagTools()
+    if UIItem.onDrop == purchaseDrop then UIItem.onDrop = nativeDrop end
     ProtocolGame.unregisterExtendedOpcode(bagOpcode)
     disconnect(g_game, {onLootStats = onLootStats})
     stopBagTools()

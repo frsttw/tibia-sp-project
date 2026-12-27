@@ -26,6 +26,26 @@ Confira o executável no PowerShell e compare o resultado com o arquivo `.sha256
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Tibia-SP-FRSTT-Edition-Setup.exe'
 ```
 
+## Experiência, viagens e compras
+
+A barra acima do personagem mostra o progresso no nível e anima os ganhos de experiência. Em um mundo com a edição instalada, abra **Viagens** no mapa para pesquisar destinos. A lista de Hunts mostra apenas os destinos cujo nível mínimo seu personagem alcançou. O servidor exige uma área protegida, sem bloqueio de combate, para viajar.
+
+O renascimento usa a última cidade registrada perto de um templo em área protegida. A viagem para uma cidade autorizada também atualiza esse registro.
+
+O administrador pode criar `data/frstt_sp_travel.lua` na pasta do Canary e reiniciar o servidor. Sem esse arquivo, a lista de destinos diretos começa vazia. Escolha apenas cidades e pontos que seu mundo permite acessar. O servidor valida os destinos e níveis.
+
+```lua
+return {
+    towns = {1, 2}, -- IDs de cidades do seu mundo
+    hunts = {
+        -- Exemplo de formato. Substitua pelas coordenadas do seu mapa.
+        -- {name = "Área de caça", level = 20, position = {x = 1000, y = 1000, z = 7}},
+    },
+}
+```
+
+Em **Compras**, abra a mochila da Loja e arraste um item para a mochila principal ou para uma bolsa sua aberta. A transferência respeita as restrições do item e a capacidade da bolsa.
+
 ## Casas e recompensas
 
 O catálogo de casas lê os imóveis do mundo que você instalou. No Canary padrão, a aquisição segue o processo nativo. A compra imediata pelo painel exige uma base que ofereça a função `House:tryLocalPurchase`. O retorno à própria casa respeita o bloqueio de combate.
